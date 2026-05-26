@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: SpringFeedbackApp
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/feedback_db
+    username: root
+    password: guvimysql@2026
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  thymeleaf:
+    cache: false

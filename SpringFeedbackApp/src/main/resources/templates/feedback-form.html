@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Feedback Form</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">
+        Feedback Form
+    </h1>
+
+    <form th:action="@{/saveFeedback}"
+          th:object="${feedback}"
+          method="post"
+          class="space-y-5">
+
+        <!-- Name -->
+        <div>
+
+            <label class="block font-semibold mb-2">
+                Name
+            </label>
+
+            <input type="text"
+                   th:field="*{name}"
+                   class="w-full border border-gray-300 rounded-lg p-3"/>
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"
+               class="text-red-500 text-sm mt-1">
+            </p>
+        </div>
+
+        <!-- Book Name -->
+        <div>
+
+            <label class="block font-semibold mb-2">
+                Book Name
+            </label>
+
+            <input type="text"
+                   th:field="*{bookName}"
+                   class="w-full border border-gray-300 rounded-lg p-3"/>
+
+            <p th:if="${#fields.hasErrors('bookName')}"
+               th:errors="*{bookName}"
+               class="text-red-500 text-sm mt-1">
+            </p>
+        </div>
+
+        <!-- Feedback -->
+        <div>
+
+            <label class="block font-semibold mb-2">
+                Feedback
+            </label>
+
+            <textarea th:field="*{feedback}"
+                      rows="4"
+                      class="w-full border border-gray-300 rounded-lg p-3"></textarea>
+
+            <p th:if="${#fields.hasErrors('feedback')}"
+               th:errors="*{feedback}"
+               class="text-red-500 text-sm mt-1">
+            </p>
+        </div>
+
+        <div th:if="${duplicateError}"
+             class="bg-red-100 text-red-600 p-3 rounded-lg">
+
+            <p th:text="${duplicateError}"></p>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold">
+
+            Submit Feedback
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Display Products</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-10">
+
+<div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl p-8">
+
+    <div class="flex justify-between items-center mb-8">
+
+        <h1 class="text-4xl font-bold text-blue-600">
+            Product List
+        </h1>
+
+        <a th:href="@{/products/add}"
+           class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl transition duration-300">
+
+            Add Product
+
+        </a>
+
+    </div>
+
+    <table class="w-full border-collapse overflow-hidden rounded-xl">
+
+        <thead>
+
+        <tr class="bg-blue-500 text-white">
+
+            <th class="p-4 text-left">
+                ID
+            </th>
+
+            <th class="p-4 text-left">
+                Product Name
+            </th>
+
+            <th class="p-4 text-left">
+                Category
+            </th>
+
+            <th class="p-4 text-left">
+                Price
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="product : ${products}"
+            class="border-b hover:bg-gray-100 transition">
+
+            <td class="p-4"
+                th:text="${product.id}">
+            </td>
+
+            <td class="p-4"
+                th:text="${product.name}">
+            </td>
+
+            <td class="p-4"
+                th:text="${product.category}">
+            </td>
+
+            <td class="p-4"
+                th:text="${product.price}">
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- Empty Message -->
+
+    <div th:if="${#lists.isEmpty(products)}"
+         class="text-center text-gray-500 text-xl mt-10">
+
+        No Products Available
+
+    </div>
+
+</div>
+
+</body>
+</html>
